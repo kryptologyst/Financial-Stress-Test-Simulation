@@ -1,0 +1,60 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - data: market_data
+  - model: stress_test
+  - backtest: portfolio_backtest
+
+# Project configuration
+project:
+  name: "financial_stress_test"
+  version: "1.0.0"
+  description: "Financial Stress Test Simulation for Portfolio Risk Assessment"
+
+# Paths
+paths:
+  data_dir: "data"
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  assets_dir: "assets"
+  models_dir: "models"
+  logs_dir: "logs"
+
+# Random seed for reproducibility
+seed: 42
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Hardware settings
+device: "auto"  # auto, cpu, cuda, mps
+
+# Stress test parameters
+stress_test:
+  confidence_levels: [0.95, 0.99]
+  time_horizons: [1, 5, 10, 30]  # days
+  monte_carlo_simulations: 10000
+  scenarios:
+    - name: "market_crash"
+      stock_shock: -0.30
+      bond_shock: -0.10
+      volatility_multiplier: 2.0
+    - name: "interest_rate_hike"
+      stock_shock: -0.15
+      bond_shock: -0.20
+      volatility_multiplier: 1.5
+    - name: "liquidity_crisis"
+      stock_shock: -0.25
+      bond_shock: -0.05
+      volatility_multiplier: 3.0
+
+# Portfolio settings
+portfolio:
+  initial_value: 100000
+  rebalance_frequency: "monthly"
+  transaction_costs: 0.001  # 10 bps
+  max_position_weight: 0.4
+  min_position_weight: 0.05

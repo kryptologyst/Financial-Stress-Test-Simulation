@@ -1,0 +1,53 @@
+# @package backtest
+
+_target_: src.backtest.portfolio_backtest.PortfolioBacktest
+
+# Backtesting configuration
+backtest_type: "portfolio"  # portfolio, strategy, stress_test
+
+# Time period
+start_date: "2014-01-01"
+end_date: "2024-01-01"
+
+# Portfolio settings
+initial_capital: 100000
+rebalance_frequency: "monthly"  # daily, weekly, monthly, quarterly
+transaction_costs: 0.001  # 10 bps
+borrowing_costs: 0.02  # 2% annual for short positions
+
+# Risk management
+risk_management:
+  max_position_weight: 0.4
+  min_position_weight: 0.05
+  max_leverage: 1.0
+  stop_loss: 0.05  # 5% stop loss
+  take_profit: 0.15  # 15% take profit
+
+# Benchmark settings
+benchmark:
+  symbol: "SPY"
+  weight: 1.0
+
+# Performance metrics to calculate
+metrics:
+  - "total_return"
+  - "annualized_return"
+  - "volatility"
+  - "sharpe_ratio"
+  - "sortino_ratio"
+  - "calmar_ratio"
+  - "max_drawdown"
+  - "var_95"
+  - "var_99"
+  - "expected_shortfall_95"
+  - "expected_shortfall_99"
+  - "information_ratio"
+  - "tracking_error"
+  - "beta"
+  - "alpha"
+
+# Stress testing during backtest
+stress_testing:
+  enabled: true
+  scenarios: ["market_crash", "interest_rate_hike", "liquidity_crisis"]
+  frequency: "quarterly"  # monthly, quarterly, annually

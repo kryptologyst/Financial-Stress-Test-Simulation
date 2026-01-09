@@ -1,0 +1,73 @@
+# @package model
+
+_target_: src.models.stress_test.StressTestModel
+
+# Model configuration
+model_type: "comprehensive"  # basic, comprehensive, advanced
+
+# Risk metrics to calculate
+risk_metrics:
+  - "var"  # Value at Risk
+  - "es"   # Expected Shortfall
+  - "max_drawdown"
+  - "sharpe_ratio"
+  - "sortino_ratio"
+  - "calmar_ratio"
+
+# Monte Carlo simulation settings
+monte_carlo:
+  n_simulations: 10000
+  random_seed: 42
+  method: "historical"  # historical, parametric, bootstrap
+
+# VaR calculation methods
+var_methods:
+  - "historical"
+  - "parametric"
+  - "monte_carlo"
+
+# Confidence levels for risk metrics
+confidence_levels: [0.90, 0.95, 0.99]
+
+# Time horizons (in days)
+time_horizons: [1, 5, 10, 30, 60, 90]
+
+# Stress scenarios
+stress_scenarios:
+  market_crash:
+    name: "Market Crash (2008-style)"
+    stock_shock: -0.30
+    bond_shock: -0.10
+    volatility_multiplier: 2.0
+    correlation_increase: 0.3
+  
+  interest_rate_hike:
+    name: "Interest Rate Shock"
+    stock_shock: -0.15
+    bond_shock: -0.20
+    volatility_multiplier: 1.5
+    correlation_increase: 0.2
+  
+  liquidity_crisis:
+    name: "Liquidity Crisis"
+    stock_shock: -0.25
+    bond_shock: -0.05
+    volatility_multiplier: 3.0
+    correlation_increase: 0.4
+  
+  geopolitical:
+    name: "Geopolitical Crisis"
+    stock_shock: -0.20
+    bond_shock: 0.05
+    volatility_multiplier: 1.8
+    correlation_increase: 0.25
+
+# Portfolio optimization settings
+optimization:
+  method: "mean_variance"  # mean_variance, risk_parity, black_litterman
+  constraints:
+    max_weight: 0.4
+    min_weight: 0.05
+    max_turnover: 0.2
+  risk_free_rate: 0.02
+  transaction_costs: 0.001

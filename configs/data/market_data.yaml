@@ -1,0 +1,55 @@
+# @package data
+
+_target_: src.data.market_data.MarketDataLoader
+
+# Data source configuration
+source: "synthetic"  # synthetic, yahoo, csv
+
+# Synthetic data parameters
+synthetic:
+  n_periods: 2520  # ~10 years of daily data
+  n_assets: 10
+  start_date: "2014-01-01"
+  end_date: "2024-01-01"
+  assets:
+    - name: "SPY"
+      expected_return: 0.08
+      volatility: 0.15
+      asset_type: "equity"
+    - name: "TLT"
+      expected_return: 0.03
+      volatility: 0.05
+      asset_type: "bond"
+    - name: "GLD"
+      expected_return: 0.05
+      volatility: 0.12
+      asset_type: "commodity"
+    - name: "VTI"
+      expected_return: 0.09
+      volatility: 0.16
+      asset_type: "equity"
+    - name: "AGG"
+      expected_return: 0.025
+      volatility: 0.04
+      asset_type: "bond"
+
+# Yahoo Finance settings
+yahoo:
+  symbols: ["SPY", "TLT", "GLD", "VTI", "AGG", "QQQ", "IWM", "EFA", "EEM", "VNQ"]
+  start_date: "2014-01-01"
+  end_date: "2024-01-01"
+  interval: "1d"
+
+# CSV data settings
+csv:
+  file_path: "data/raw/market_data.csv"
+  date_column: "date"
+  price_columns: ["open", "high", "low", "close", "volume"]
+  symbol_column: "symbol"
+
+# Data preprocessing
+preprocessing:
+  fill_method: "forward"  # forward, backward, interpolate
+  remove_outliers: true
+  outlier_threshold: 3.0  # standard deviations
+  normalize_returns: false
